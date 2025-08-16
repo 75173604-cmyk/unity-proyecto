@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Unity - Desarrollo de Videojuegos</title>
+  <style>
+    /* ====== ESTILOS GENERALES ====== */
+    body {
+      background: linear-gradient(135deg, #0d0d0d, #1c1c1c);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #eaeaea;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* ====== CABECERA ====== */
+    header {
+      background: linear-gradient(90deg, #000, #111);
+      border-bottom: 4px solid #00ffcc;
+      padding: 30px 20px;
+      box-shadow: 0 0 25px #00ffcc80;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .cabecera-contenido {
+      display: flex;
+      flex-direction: column; /* 👈 para centrar logo y texto */
+      align-items: center;
+      text-align: center;
+      gap: 20px;
+    }
+
+    .cabecera-contenido img {
+      width: 90px; /* 👈 tamaño ajustado */
+      border-radius: 12px;
+      box-shadow: 0 0 25px #00ffcc;
+      animation: flotar 3s infinite ease-in-out;
+    }
+
+    @keyframes flotar {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 48px;
+      font-style: italic;
+      color: #00ffcc;
+      text-shadow: 0 0 15px #00ccff, 0 0 30px #0099ff;
+    }
+
+    /* ====== CUADRO DE NEON AZUL ====== */
+    .neon-box {
+      background: rgba(0, 170, 255, 0.07);
+      border: 2px solid #00aaff;
+      border-radius: 12px;
+      padding: 15px 20px;
+      font-size: 17px;
+      line-height: 1.6;
+      color: #eaeaea;
+      text-align: justify;
+      margin: 15px auto;
+      box-shadow: 0 0 15px #00aaff, 0 0 35px #0099ff;
+      animation: neonPulseBlue 2s infinite alternate;
+      max-width: 650px;
+    }
+
+    @keyframes neonPulseBlue {
+      from {
+        box-shadow: 0 0 10px #00aaff, 0 0 20px #0099ff;
+      }
+      to {
+        box-shadow: 0 0 25px #00ccff, 0 0 50px #0099ff, 0 0 70px #00aaff;
+      }
+    }
+
+    /* ====== NAVEGACION ====== */
+    nav {
+      margin-top: 20px;
+      text-align: center;
+    }
+
+    nav a {
+      margin: 0 18px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 18px;
+      color: #00ffaa;
+      transition: 0.3s;
+      padding: 8px 15px;
+      border-radius: 6px;
+    }
+
+    nav a:hover {
+      background: #00ffaa;
+      color: #000;
+      box-shadow: 0 0 15px #00ffaa, 0 0 25px #00ffaa;
+    }
+
+    /* ====== SECCIONES ====== */
+    section {
+      padding: 70px 20px;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 32px;
+      margin-bottom: 40px;
+      color: #00ffaa;
+      text-transform: uppercase;
+      text-shadow: 0 0 12px #00ffaa, 0 0 24px #00ffcc;
+    }
+
+    /* ====== JUEGOS ====== */
+    .juego {
+      background: #1a1a1a;
+      max-width: 900px;
+      margin: 0 auto 70px auto;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 0 20px #00ffaa40, inset 0 0 25px #00ffaa20;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .juego:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 30px #00ffaa, inset 0 0 50px #00ffaa80;
+    }
+
+    .juego h3 {
+      color: #00ffcc;
+      margin-bottom: 15px;
+      font-size: 24px;
+      text-shadow: 0 0 10px #00ffaa;
+    }
+
+    .juego img {
+      max-width: 80%;
+      border-radius: 12px;
+      margin: 15px 0;
+      box-shadow: 0 0 20px #00ffaa80;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+
+    .juego img:hover {
+      transform: scale(1.07);
+    }
+
+    .juego p {
+      font-size: 17px;
+      line-height: 1.7;
+      text-align: justify;
+      color: #ddd;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #00ffaa;
+      color: #000;
+      border-radius: 8px;
+      font-weight: bold;
+      text-decoration: none;
+      transition: 0.3s;
+      box-shadow: 0 0 10px #00ffaa80;
+    }
+
+    .btn:hover {
+      background: #00cc88;
+      box-shadow: 0 0 20px #00ffaa;
+    }
+
+    /* ====== PIE DE PAGINA ====== */
+    footer {
+      background: #000;
+      color: #aaa;
+      text-align: center;
+      padding: 25px;
+      font-size: 14px;
+      border-top: 3px solid #00ffaa;
+      box-shadow: 0 0 25px #00ffaa80;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- CABECERA -->
+  <header>
+    <div class="cabecera-contenido">
+      <img src="imagenes/descarga (1).png" alt="Logo Unity">
+      <h1>🎮 Unity - Desarrollo de Videojuegos 🎮</h1>
+      <p class="neon-box">
+        Unity es una de las plataformas mas potentes y versatiles para crear videojuegos en 2D, 
+        3D, realidad aumentada y virtual. Con ella, tu vision se convierte en experiencias 
+        interactivas que conquistan PC, consolas y moviles. 🚀
+      </p>
+    </div>
+    <nav>
+      <a href="#accion">Accion</a>
+      <a href="#aventura">Aventura</a>
+      <a href="#simulacion">Simulacion</a>
+    </nav>
+  </header>
+
+  <!-- SECCIONES DE JUEGOS -->
+  <section id="accion">
+    <h2>Juegos de Accion</h2>
+    <div class="juego">
+      <h3>Call of Duty: Modern Warfare II</h3>
+      <img src="imagenes/Call of Duty.jpg" alt="Call of Duty MWII">
+      <p>
+        <strong>Call of Duty: Modern Warfare II</strong> ofrece una experiencia de disparos en primera persona con intensas batallas, 
+        armas modernas y modos multijugador competitivos. Un referente del genero accion gracias a sus graficos realistas y jugabilidad trepidante.
+      </p>
+      <a href="https://www.callofduty.com/" target="_blank" class="btn">Mas info</a>
+    </div>
+  </section>
+
+  <section id="aventura">
+    <h2>Juegos de Aventura</h2>
+    <div class="juego">
+      <h3>The Legend of Zelda: Tears of the Kingdom</h3>
+      <img src="imagenes/descarga.jpg" alt="Zelda Tears of the Kingdom">
+      <p>
+        <strong>The Legend of Zelda: Tears of the Kingdom</strong> es una aventura epica en un vasto mundo abierto, 
+        lleno de exploracion, misterios y combates contra criaturas fantasticas. Una obra maestra moderna de Nintendo.
+      </p>
+      <a href="https://www.zelda.com/" target="_blank" class="btn">Mas info</a>
+    </div>
+  </section>
+
+  <section id="simulacion">
+    <h2>Juegos de Simulacion</h2>
+    <div class="juego">
+      <h3>Microsoft Flight Simulator 2024</h3>
+      <img src="imagenes/descarga (1).jpg" alt="Microsoft Flight Simulator">
+      <p>
+        <strong>Microsoft Flight Simulator 2024</strong> permite a los jugadores experimentar el realismo de pilotar aviones en cualquier parte del mundo, 
+        con escenarios fotorrealistas y condiciones climaticas dinamicas. Una joya para los fanaticos de la simulacion aerea.
+      </p>
+      <a href="https://www.flightsimulator.com/" target="_blank" class="btn">Mas info</a>
+    </div>
+  </section>
+
+  <!-- PIE DE PAGINA -->
+  <footer>
+    Unity - Desarrollo de Videojuegos © 2025 | Proyecto de muestra profesional
+  </footer>
+
+</body>
+</html>
